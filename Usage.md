@@ -26,7 +26,59 @@ In order to calibrate the stereo system, you must show the pattern to the camera
 
 When all the snapshots are captured, the software calculate the intrinsics and extrinsics parameters of the stereo system and save a calibration file in the same folder. The calibrate file name depends of the resolution of the cameras, and is called `stereo_calib_resolutionHeight.yml`
 
-The results of the calibration are the following:
+**The results of the calibration are the following:**
 
+At the start we have a unrectified couple of images
 
+![Unrectified](http://i.imgur.com/SIADXHU.png)
+
+As a result we obtain a rectified couple of images
+
+![Rectified](http://i.imgur.com/xDvAQOf.png)
+
+```
+./stereo_calb [width] [height] [-a]
+
+-a    Activate the automatic mode for take snapshots of the corners (Not recommended to use)
+```
+
+####stereo_matchBM
+This software use the BM (Block Matching) algorithm for calculate the disparity map. Then with the disparity map the software calculates the differents blobs in the scene and estimates the distance to them.
+
+In order to run this software you need a calibration file. Calibration must be the first operation to do before run this software.
+
+When you have the calibration file, the program be able to rectify the pictures captured by the stereo system and calculate the disparity map.
+
+![Scene](http://i.imgur.com/5crUkzE.png)    ![Disparity](http://i.imgur.com/yfzQrol.png)
+
+Then a threshold function is applied to the disparity map and the blobs and distance are calculated.
+
+![Threshold](http://i.imgur.com/3xM5CaD.png)  ![Blob](http://i.imgur.com/M8Jkccb.png)
+
+When the software is running, you can press r key to stop or resume the recording, m key to change between positive and negatives values for min. disparity parameter, change the method to calculate the distances pressing d or take a snapshot of the windows pressing space bar.
+
+```
+./stereo_matchBM [camera0] [camera1] [-l image0 image1] [-c calib_file] [-d 1|2] [--test] [-h]
+
+-l    Instead of use the cameras, you can use two rectified images
+-c    Path to a calibration file
+-d    Distance method. 1 average, 2 trend. Default 1
+--test   Activate the test mode and calculate the framerate
+```
+####stereo_matchSGBM
+The same software than `stereo_matchBM` but it uses the SGBM (Semi Global Block Matching) algorithm to calculate the disparity maps.
+
+```
+./stereo_matchSGBM [camera0] [camera1] [-l image0 image1] [-c calib_file] [-d 1|2] [--test] [-h]
+
+-l    Instead of use the cameras, you can use two rectified images
+-c    Path to a calibration file
+-d    Distance method. 1 average, 2 trend. Default 1
+--test   Activate the test mode and calculate the framerate
+```
+
+####stereo_matchBM_threads
+The same software than `stereo_matchBM` but this is parallelized. The idea it's the capture of the cameras and the calculate of disparity map were made at the same time.
+
+For that we have a buffer at the middle
 
