@@ -1,7 +1,7 @@
 ##Usage
 Before to run a program, you can run with -h argument to see the manual.
 
-All the arguments surrounded by **\<arg\>** are obligatory, and all surrounded by **[arg]** are optionals
+All the arguments surrounded by **\<arg\>** are obligatory, and all surrounded by **[arg]** are optionals.
 ####VideoCapture
 This program will capture video from two cameras. It can be used to calculate the framerate of the two cameras.
 ```
@@ -80,6 +80,27 @@ The same software than `stereo_matchBM` but it uses the SGBM (Semi Global Block 
 ####stereo_matchBM_threads
 The same software than `stereo_matchBM` but this is parallelized. The idea it's the capture of the cameras and the calculate of disparity map were made at the same time.
 
-For that we have a buffer at the middle
+For that we have a buffer at the middle that will be filling with images that are going to be processed.
 
 ![Pipeline](http://www.gliffy.com/go/publish/image/9108337/M.png)
+
+```
+./stereo_matchBM_threads [camera0] [camera1] [-l image0 image1] [-c calib_file] [-t n][-d 1|2] [--test] [-h]
+
+-t    Number of task that the program run
+-l    Instead of use the cameras, you can use two rectified images
+-c    Path to a calibration file
+-d    Distance method. 1 average, 2 trend. Default 1
+--test   Activate the test mode and calculate the framerate
+```
+####SurfObjectDetector
+This software recognizes differents known objects of the scene using the SURF algorithm.
+
+```
+./surf_object_detector [-bw] [-c camera] [-m min_matches]
+
+-bw   Switch to the black and white mode
+-m    Select the min number of matches for draw the detected object
+```
+
+![SURF](http://i.imgur.com/oJWfLxT.png)
