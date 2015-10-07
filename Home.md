@@ -4,7 +4,7 @@ I hope you like it!
 
 Daniel Laguna.
 
-### Listado of Programs
+### List of Programs
 * **VideoCapture:** Capture images with two cameras and make a performance test to obtain the framerate
 * **calibrar:** Using a calibration pattern with this program you can calibrate one camera
 * **calibrateStereo:** Using a calibration pattern with this program you can calibrate a stereoscopic system composed of two cameras
