@@ -20,5 +20,5 @@ $ make
 ```
 **(Optional)** If you want to create a release build, before compile type
 ```
-$ cmake −DCMAKE_BUILD_TYPE=RELEASE ..
+$ cmake -DCMAKE_BUILD_TYPE=RELEASE ..
 ```
