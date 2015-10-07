@@ -82,3 +82,4 @@ The same software than `stereo_matchBM` but this is parallelized. The idea it's 
 
 For that we have a buffer at the middle
 
+![Pipeline](http://www.gliffy.com/go/publish/image/9108337/M.png)
