@@ -1,5 +1,5 @@
 ##Usage
-Before to run a program, you can run with -h argument to see the manual.
+You can run with -h argument all the software to see the manual.
 
 All the arguments surrounded by **\<arg\>** are obligatory, and all surrounded by **[arg]** are optionals.
 ####VideoCapture
