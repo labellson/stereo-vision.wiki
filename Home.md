@@ -1,6 +1,6 @@
 Welcome to a stereo-vision wiki! On this pages you find information about the different programs of the project, how to compile and run it.
 
-I hope you like it!
+Hope you like it!
 
 Daniel Laguna.
 
