@@ -24,7 +24,7 @@ In order to calibrate the stereo system, you must show the pattern to the camera
 
 ![Detecting the corners](http://i.imgur.com/NlWLSlX.png)
 
-When all the snapshots are captured, the software calculate the intrinsics and extrinsics parameters of the stereo system and save a calibration file in the same folder. The calibrate file name depends of the resolution of the cameras, and is called `stereo_calib_resolutionHeight.yml`
+When all the snapshots are captured, the software calculate the intrinsics and extrinsics parameters of the stereo system and save a calibration file in the same folder. The file name depends on the resolution of the cameras, and is called `stereo_calib_resolutionHeight.yml`
 
 **The results of the calibration are the following:**
 
