@@ -21,3 +21,12 @@ When the software is runing, it ask you some questions:
 1. Number of the left and right camera
 
 In order to calibrate the stereo system, you must show the pattern to the cameras. Then the cameras detect the corners of the pattern. With the space bar you can save the snapshot of the corners and continue the proccess.
+
+![Detecting the corners](http://i.imgur.com/NlWLSlX.png)
+
+When all the snapshots are captured, the softare calculate the intrinsics and extrinsics parameters of the stereo system and save a calibration file in the same folder. The calibrate file name depends of the resolution of the cameras, and is called `stereo_calib_resolutionHeight.yml`
+
+The results of the calibration are the following:
+
+
+
